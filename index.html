@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inez Ang — Three AI Video Workflows</title>
+  <meta name="description"
+    content="Three current AI video production pipelines — mapped across a spectrum of increasing AI autonomy, from prompt-based to agentic.">
+  <style>
+    /* ============================================================
+     INEZ ANG — AI VIDEO WORKFLOWS PORTFOLIO
+     Single-file static page. Inline CSS/JS only, no build step.
+     Design: editorial / archival. Warm paper ground, ink type,
+     a monospace "lab notebook" register for the workflow detail,
+     and a single accent that travels along the autonomy spectrum.
+     ============================================================ */
+
+    :root {
+      --paper: #f4f1ea;
+      --paper-2: #ebe6db;
+      --ink: #1c1a17;
+      --ink-soft: #4a463f;
+      --ink-faint: #8a8478;
+      --line: #d8d2c4;
+      --line-strong: #bcb4a2;
+
+      /* spectrum accents: cool -> warm as autonomy rises */
+      --c-prompt: #3a6ea5;
+      /* prompt-based  */
+      --c-agent: #7a55b5;
+      /* AI-agent      */
+      --c-agentic: #c0563b;
+      /* agentic       */
+      --c-care: #1d7a5e;
+      /* responsible-AI through-line */
+
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+      --maxw: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.6;
+      /* subtle paper grain */
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(0, 0, 0, 0.015), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(0, 0, 0, 0.02), transparent 55%);
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    ::selection {
+      background: rgba(192, 86, 59, 0.22);
+    }
+
+    /* ---------- masthead ---------- */
+    header.masthead {
+      padding: 64px 0 30px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 22px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .kicker .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--c-agentic);
+      display: inline-block;
+    }
+
+    h1.title {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+
+    h1.title em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .lede {
+      font-size: clamp(18px, 2.4vw, 22px);
+      max-width: 62ch;
+      color: var(--ink-soft);
+      margin: 0 0 6px;
+    }
+
+    /* ---------- spectrum index ---------- */
+    .spectrum {
+      margin: 40px 0 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .spectrum a {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 18px 20px;
+      border-right: 1px solid var(--line);
+      position: relative;
+      transition: background .18s ease;
+      display: block;
+    }
+
+    .spectrum a:last-child {
+      border-right: none;
+    }
+
+    .spectrum a:hover {
+      background: var(--paper-2);
+    }
+
+    .spectrum a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--seg);
+    }
+
+    .spectrum .num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .spectrum .nm {
+      font-weight: 600;
+      font-size: 17px;
+      margin-top: 3px;
+    }
+
+    .spectrum .seg {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--seg);
+      margin-top: 6px;
+    }
+
+    .spectrum .arrow {
+      font-family: var(--mono);
+      color: var(--ink-faint);
+    }
+
+    .spectrum-caption {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 2px 0;
+    }
+
+    .spectrum-caption .grad {
+      flex: 1;
+      height: 2px;
+      margin: 0 14px;
+      background: linear-gradient(90deg, var(--c-prompt), var(--c-agent), var(--c-agentic));
+    }
+
+    /* ---------- through-line note ---------- */
+    .throughline {
+      margin: 46px 0 8px;
+      border-left: 3px solid var(--c-care);
+      background: rgba(29, 122, 94, 0.05);
+      padding: 20px 24px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .throughline .tl-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-care);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .throughline p {
+      margin: 0;
+      font-size: 17px;
+      color: var(--ink-soft);
+    }
+
+    .throughline strong {
+      color: var(--ink);
+    }
+
+    /* ---------- work sections ---------- */
+    section.work {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .work-index {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+    }
+
+    .seg-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    h2.work-title {
+      font-size: clamp(28px, 4.5vw, 40px);
+      margin: 6px 0 4px;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+    }
+
+    .work-sub {
+      color: var(--ink-soft);
+      margin: 0 0 28px;
+      max-width: 60ch;
+    }
+
+    /* video embed */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #15130f;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* placeholder shown until a real Gumlet ID is pasted in */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #cfc8b8;
+      text-align: center;
+      padding: 24px;
+      background:
+        repeating-linear-gradient(45deg, #1c1a16 0 14px, #211e19 14px 28px);
+      font-family: var(--mono);
+    }
+
+    .video-placeholder .pl-icon {
+      font-size: 30px;
+      opacity: .8;
+    }
+
+    .video-placeholder .pl-main {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .video-placeholder .pl-sub {
+      font-size: 11px;
+      color: #8d8676;
+      max-width: 38ch;
+    }
+
+    /* detail grid: tools + workflow */
+    .detail {
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 40px;
+      margin-top: 34px;
+    }
+
+    .panel-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tools {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tools li {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 7px 0;
+      border-bottom: 1px dotted var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tools li:last-child {
+      border-bottom: none;
+    }
+
+    .tools .role {
+      color: var(--ink-faint);
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    /* workflow as ideation -> production -> post */
+    .flow {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stage {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 7px;
+      bottom: -18px;
+      width: 1px;
+      background: var(--line-strong);
+    }
+
+    .stage:last-child::before {
+      display: none;
+    }
+
+    .stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--accent);
+    }
+
+    .stage h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 5px;
+      font-weight: 600;
+    }
+
+    .stage p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .stage p strong {
+      color: var(--ink);
+    }
+
+    /* responsible-AI callout inside a section */
+    .care-note {
+      margin-top: 22px;
+      border: 1px solid rgba(29, 122, 94, 0.35);
+      background: rgba(29, 122, 94, 0.06);
+      border-radius: 6px;
+      padding: 18px 22px;
+    }
+
+    .care-note .cn-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-care);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .care-note .cn-tag::before {
+      content: "◆";
+      font-size: 9px;
+    }
+
+    .care-note p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-soft);
+    }
+
+    .care-note strong {
+      color: var(--ink);
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      padding: 16px 0 80px;
+      color: var(--ink-soft);
+    }
+
+    footer .teach {
+      font-size: clamp(19px, 2.6vw, 24px);
+      max-width: 58ch;
+      margin: 0 0 28px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    footer .teach em {
+      font-style: italic;
+    }
+
+    .footer-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+    }
+
+    .footer-meta a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .footer-meta a:hover {
+      color: var(--ink);
+    }
+
+    /* ---------- section separator (through-line statement) ---------- */
+    .section-separator {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 48px 0;
+      margin: 8px 0;
+    }
+
+    .section-separator p {
+      font-size: clamp(24px, 3.6vw, 34px);
+      max-width: 64ch;
+      margin: 0 auto;
+      color: var(--ink);
+      line-height: 1.45;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .section-separator em {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* two stacked divider rules */
+    .section-divider {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      height: 6px;
+    }
+
+    /* ---------- creative-technology breadth section ---------- */
+    section.ctech {
+      padding: 74px 0 64px;
+    }
+
+    .ctech-lede {
+      max-width: 64ch;
+      color: var(--ink-soft);
+      font-size: clamp(18px, 2.3vw, 21px);
+      margin: 12px 0 6px;
+    }
+
+    .ctech-lede strong {
+      color: var(--ink);
+    }
+
+    .ctech-areas {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 18px 0 4px;
+    }
+
+    .ctech-breadth {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin: 0 0 6px;
+    }
+
+    .pillar {
+      margin-top: 46px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pillar-head h3 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      margin: 0;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+    }
+
+    .pillar-head .p-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-agent);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card .thumb {
+      display: block;
+      width: 100%;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #1c1a16;
+      box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.5);
+    }
+
+    .card .thumb img {
+      cursor: zoom-in;
+    }
+
+    /* ---------- lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: rgba(20, 18, 14, 0.92);
+      backdrop-filter: blur(2px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox .lb-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #cfc8b8;
+    }
+
+    .lightbox .lb-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
+      color: #f4f1ea;
+      font-family: var(--sans);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .lightbox .lb-close:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.06);
+    }
+
+    .card .thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+    }
+
+    /* placeholder shown until a real image is dropped in (img sits on top once it loads) */
+    .card .thumb .ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 16px;
+      color: #cfc8b8;
+      font-family: var(--mono);
+      background: repeating-linear-gradient(45deg, #1c1a16 0 12px, #211e19 12px 24px);
+    }
+
+    .card .thumb .ph .ph-main {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card .thumb .ph .ph-sub {
+      font-size: 10px;
+      color: #8d8676;
+    }
+
+    .card .c-title {
+      font-weight: 600;
+      font-size: 20px;
+      margin: 12px 0 4px;
+    }
+
+    .card .c-line {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .ctech-portfolio-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin-top: 40px;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 720px) {
+      body {
+        font-size: 17px;
+      }
+
+      header.masthead {
+        padding-top: 44px;
+      }
+
+      .spectrum {
+        grid-template-columns: 1fr;
+      }
+
+      .spectrum a {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .spectrum a:last-child {
+        border-bottom: none;
+      }
+
+      .detail {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .tools li {
+        font-size: 13px;
+      }
+
+      .tools .role {
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <!-- ============ MASTHEAD ============ -->
+    <header class="masthead">
+      <p class="kicker">
+        <span class="dot"></span> Inez Ang &nbsp;·&nbsp; Creative Media &amp; Emerging Technologies
+        &nbsp;·&nbsp; Selected AI Video Work, 2025–2026
+      </p>
+      <h1 class="title">Three AI video pipelines, <em>one teaching spectrum.</em></h1>
+      <p class="lede">
+        Three current pieces, chosen deliberately: together they map a spectrum of increasing
+        AI autonomy — from a human-driven, prompt-based workflow, to an AI-agent pipeline, to a
+        fully agentic one. Each doubles as a teaching case study.
+      </p>
+
+      <!-- spectrum index / nav -->
+      <nav class="spectrum" aria-label="Workflow index">
+        <a href="#jj" style="--seg: var(--c-prompt);">
+          <span class="num">01 / PROMPT-BASED</span>
+          <div class="nm">JJ Befuddlez</div>
+          <div class="seg">Human-driven &nbsp;·&nbsp; in the loop</div>
+        </a>
+        <a href="#deadtell" style="--seg: var(--c-agent);">
+          <span class="num">02 / AI-AGENT</span>
+          <div class="nm">DeadTell TV</div>
+          <div class="seg">Agent research &nbsp;·&nbsp; human review gate</div>
+        </a>
+        <a href="#terra" style="--seg: var(--c-agentic);">
+          <span class="num">03 / AGENTIC</span>
+          <div class="nm">Terra Atavica</div>
+          <div class="seg">Orchestrated &nbsp;·&nbsp; direction at key points</div>
+        </a>
+      </nav>
+      <div class="spectrum-caption">
+        <span>Less autonomy</span><span class="grad"></span><span>More autonomy</span>
+      </div>
+
+      <!-- responsible-AI through-line -->
+      <div class="throughline">
+        <p class="tl-tag">◆ The through-line — directing AI, not just prompting it</p>
+        <p>
+          Two of these pieces carry a deliberate responsible-AI step: DeadTell's
+          <strong>racial-profile randomiser</strong> to counter the model's racial bias, and Terra
+          Atavica's <strong>accurate-skin-tone colourisation</strong> that corrects the model's default
+          whitewashing of people in historical artwork. They're the part I care most about teaching —
+          getting learners to critically <em>direct</em> AI output, not accept its defaults.
+        </p>
+      </div>
+    </header>
+
+    <!-- ============ 01 — JJ BEFUDDLEZ ============ -->
+    <section class="work" id="jj" style="--accent: var(--c-prompt);">
+      <div class="work-head">
+        <span class="work-index">01 — Prompt-based</span>
+        <span class="seg-chip">Prompt-based / human-driven</span>
+      </div>
+      <h2 class="work-title">JJ Befuddlez</h2>
+      <p class="work-sub">
+        A synthetic virtual influencer — music/voice talent and a talking-character vlogger —
+        built to test whether one consistent AI character holds up across formats. Human in the loop
+        at every step; currently being upgraded toward an agentic system, so it's the live edge of
+        what I'm building.
+      </p>
+
+      <!-- VIDEO EMBED -->
+      <div class="video-frame">
+        <iframe loading="lazy" title="JJ Befuddlez — AI video"
+          src="https://play.gumlet.io/embed/6a40b95c8a92d68f43b0a92e" referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;clipboard-write;"></iframe>
+      </div>
+
+      <div class="detail">
+        <div class="tools-col">
+          <div class="panel-label">Tools &amp; software</div>
+          <ul class="tools">
+            <li><span>Custom AI assistant</span><span class="role">prompt generation</span></li>
+            <li><span>Claude</span><span class="role">scripting partner</span></li>
+            <li><span>Suno</span><span class="role">AI music</span></li>
+            <li><span>Sora</span><span class="role">lip-synced video</span></li>
+            <li><span>Hermes Agent + Seedance API</span><span class="role">agentic upgrade (WIP)</span></li>
+          </ul>
+        </div>
+        <div class="flow-col">
+          <div class="panel-label">Workflow — ideation → production → post</div>
+          <div class="flow">
+            <div class="stage">
+              <h4>Ideation</h4>
+              <p>I ideate and direct the character. My own <strong>AI assistant generates the media-generation
+                  prompts</strong>; I steer from there.</p>
+            </div>
+            <div class="stage">
+              <h4>Production</h4>
+              <p>Music and voice via Suno; scripting with Claude; lip-synced character video via Sora — each output
+                curated and re-generated until the shot holds.</p>
+            </div>
+            <div class="stage">
+              <h4>Post</h4>
+              <p>I assemble and cut. <strong>Human in the loop at every stage.</strong> Now upgrading the chain to an
+                agentic system on Hermes + Seedance API.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 — DEADTELL TV ============ -->
+    <section class="work" id="deadtell" style="--accent: var(--c-agent);">
+      <div class="work-head">
+        <span class="work-index">02 — AI-agent</span>
+        <span class="seg-chip">AI-agent pipeline</span>
+      </div>
+      <h2 class="work-title">DeadTell TV</h2>
+      <p class="work-sub">
+        A behavioural-analysis channel where agents handle the research front end — discovering
+        topics, scoring them against real keyword demand, and proposing ideas — before a human review
+        gate. Production then runs on generated prompts.
+      </p>
+
+      <!-- VIDEO EMBED -->
+      <div class="video-frame" style="aspect-ratio:120/67;">
+        <iframe loading="lazy" title="DeadTell TV — AI video"
+          src="https://play.gumlet.io/embed/6a40b91079d93c513c7755b6" referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;clipboard-write;"></iframe>
+      </div>
+
+      <div class="detail">
+        <div class="tools-col">
+          <div class="panel-label">Tools &amp; software</div>
+          <ul class="tools">
+            <li><span>Perplexity MCP</span><span class="role">topic scraping</span></li>
+            <li><span>VidIQ MCP</span><span class="role">keyword scoring</span></li>
+            <li><span>Claude (custom skills)</span><span class="role">scripting / agent logic</span></li>
+            <li><span>Image / video gen</span><span class="role">prompt-driven</span></li>
+          </ul>
+        </div>
+        <div class="flow-col">
+          <div class="panel-label">Workflow — ideation → production → post</div>
+          <div class="flow">
+            <div class="stage">
+              <h4>Ideation (agent-run)</h4>
+              <p>Agents scrape Reddit for emerging topics (Perplexity MCP) → score them against YouTube keyword demand
+                (VidIQ MCP) → <strong>propose ideas</strong>.</p>
+            </div>
+            <div class="stage">
+              <h4>Production</h4>
+              <p>Bias-mitigation step (below) → script via an iterative evaluate-test loop → <strong>human review
+                  gate</strong> → generate image and video prompts.</p>
+            </div>
+            <div class="stage">
+              <h4>Post</h4>
+              <p>Assembly on generated assets, with SEO metadata, chapters and descriptions produced via custom Claude
+                skills.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="care-note">
+        <p class="cn-tag">Responsible-AI craft — bias randomiser</p>
+        <p>
+          Before scripting, the pipeline runs a <strong>racial-profile randomiser</strong> built in
+          deliberately to counter the model's tendency toward biased racial defaults. I teach it as a
+          worked ethics example: a concrete place where you have to direct the model rather than accept
+          what it hands you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 03 — TERRA ATAVICA ============ -->
+    <section class="work" id="terra" style="--accent: var(--c-agentic);">
+      <div class="work-head">
+        <span class="work-index">03 — Agentic</span>
+        <span class="seg-chip">Fully agentic pipeline</span>
+      </div>
+      <h2 class="work-title">Terra Atavica</h2>
+      <p class="work-sub">
+        Hour-long ambient historical music videos produced semi-autonomously: a Python pipeline
+        sources and screens royalty-free archive footage, generates and arranges original music across
+        five movements, and directs the visuals end-to-end — with human selection and creative
+        direction at the key decision points.
+      </p>
+
+      <!-- VIDEO EMBED -->
+      <div class="video-frame">
+        <iframe loading="lazy" title="Terra Atavica — AI video"
+          src="https://play.gumlet.io/embed/6a40b9778a92d68f43b0ab9f" referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;clipboard-write;"></iframe>
+      </div>
+
+      <div class="detail">
+        <div class="tools-col">
+          <div class="panel-label">Tools &amp; software</div>
+          <ul class="tools">
+            <li><span>Custom Python pipeline</span><span class="role">orchestration</span></li>
+            <li><span>Suno API</span><span class="role">AI music</span></li>
+            <li><span>Gemini</span><span class="role">analysis / tagging</span></li>
+            <li><span>DaVinci Resolve</span><span class="role">1-click animation &amp; finish</span></li>
+          </ul>
+        </div>
+        <div class="flow-col">
+          <div class="panel-label">Workflow — ideation → production → post</div>
+          <div class="flow">
+            <div class="stage">
+              <h4>Ideation &amp; sourcing</h4>
+              <p>From a topic, the pipeline runs in parallel: auto-searches, filters and downloads royalty-free archives
+                — with data enrichment and visual analysis (NSFW / out-of-context tagging) — then a <strong>custom
+                  screener for human selection</strong>.</p>
+            </div>
+            <div class="stage">
+              <h4>Production</h4>
+              <p>In parallel, music prompts are generated across five movements → <strong>Suno API</strong> → music
+                analysis and tagging. A music arranger sequences tracks to the five movements.</p>
+            </div>
+            <div class="stage">
+              <h4>Post</h4>
+              <p>An image director assembles the visuals with custom durations → export to Resolve timeline for
+                one-click image animation →
+                final export.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="care-note">
+        <p class="cn-tag">Responsible-AI craft — accurate skin tone</p>
+        <p>
+          The demo is the colourised cut. A <strong>customised colourisation prompt</strong> renders the
+          historically and ethnographically accurate skin tone of each era's inhabitants — correcting
+          the model's default tendency to whitewash or mis-colour people in historical artwork. Another
+          "direct the AI, don't accept its defaults" moment, paired with DeadTell's bias randomiser.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SECTION SEPARATOR — THROUGH-LINE ============ -->
+    <div class="section-separator">
+      <p>
+        “The genuinely future-ready skill for any creative isn't producing AI output. It's learning to
+        <em>design, orchestrate and direct</em> your own AI-assisted creative frameworks. That's the
+        through-line I most want to teach, and it holds across every medium and surface the work lives on.”
+      </p>
+    </div>
+
+    <!-- ============ CREATIVE TECHNOLOGY — BREADTH ============ -->
+    <section class="ctech" id="creative-technology">
+      <div class="work-head">
+        <span class="work-index">Beyond the latest video</span>
+      </div>
+      <h2 class="work-title">A broader creative-technology practice</h2>
+      <p class="ctech-lede">
+        AI video is the one surface of a wider body of work. <strong>Creative Director turned
+          Creative Technologist</strong> — I build media that lives wherever the audience is: in a
+        headset, on the street, on a gallery wall, inside a browser game.
+      </p>
+      <p class="ctech-areas">
+        Creative Technology &nbsp;·&nbsp; Emerging Technologies &amp; Innovation &nbsp;·&nbsp; Interaction &amp; Product
+        Design
+      </p>
+      <p class="ctech-breadth">
+        Purposeful experiences across mobile apps, web platforms, immersive installations, digital-physical games and
+        hybrid TV.
+      </p>
+
+      <!-- ▼ Drop image files into portfolio/images/ using the filenames in each src below.
+           Until a file exists, the diagonal-hatch placeholder shows. No other change needed. ▼ -->
+
+      <!-- pillar: synthetic characters -->
+      <div class="pillar">
+        <div class="pillar-head">
+          <h3>Synthetic Characters</h3>
+          <span class="p-tag">AI-driven avatars &amp; talent</span>
+        </div>
+        <div class="cards">
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/sally.jpg" alt="Sally — AI customer-service avatar"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Sally</span><span class="ph-sub">images/sally.jpg</span></span>
+            </span>
+            <p class="c-title">Sally</p>
+            <p class="c-line">An always-on AI service avatar — an emotive digital human built for real-time interaction.
+            </p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/shawn.jpg" alt="Shawn — VR character experience"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Shawn</span><span class="ph-sub">images/shawn.jpg</span></span>
+            </span>
+            <p class="c-title">Shawn — A Personal VR Journey</p>
+            <p class="c-line">VR prototype: AI-driven character with real-time lip sync, waypoint-triggered narrative
+              and adaptive music.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- pillar: immersive XR -->
+      <div class="pillar">
+        <div class="pillar-head">
+          <h3>Immersive XR</h3>
+          <span class="p-tag">MR · VR · AR, with GenAI</span>
+        </div>
+        <div class="cards">
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/bobaai.jpg" alt="BobaAI — AR bubble tea experience"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">BobaAI</span><span class="ph-sub">images/bobaai.jpg</span></span>
+            </span>
+            <p class="c-title">BobaAI</p>
+            <p class="c-line">A multi-purpose AR experience integrating augmented reality, generative AI and spatial
+              audio.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/star-sparrow-2050.gif"
+                alt="Star Sparrow 2050 — interactive virtual exhibition" onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Star Sparrow 2050</span><span
+                  class="ph-sub">images/star-sparrow-2050.gif</span></span>
+            </span>
+            <p class="c-title">Star Sparrow 2050</p>
+            <p class="c-line">An interactive virtual exhibition spanning MR, AR, Web and Desktop.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/green-ledger-ar.png" alt="Green Ledger AR — geospatial AR climate app"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Green Ledger AR</span><span
+                  class="ph-sub">images/green-ledger-ar.png</span></span>
+            </span>
+            <p class="c-title">Green Ledger AR</p>
+            <p class="c-line">A geospatial AR app visualising the climate metrics of Singapore's financial institutions.
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <!-- pillar: interactive -->
+      <div class="pillar">
+        <div class="pillar-head">
+          <h3>Interactive</h3>
+          <span class="p-tag">Physical-digital &amp; locative</span>
+        </div>
+        <div class="cards">
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/six.png" alt="SIX — Social Credits Exchange prototype"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">SIX</span><span class="ph-sub">images/six.png</span></span>
+            </span>
+            <p class="c-title">SIX — Social Credits Exchange</p>
+            <p class="c-line">A prototype exchange for blockchain-based social tokens — letting communities trade
+              reputational value in a transparent marketplace.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/social-seeds.png" alt="Social Seeds — volunteer platform"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Social Seeds</span><span
+                  class="ph-sub">images/social-seeds.png</span></span>
+            </span>
+            <p class="c-title">Social Seeds</p>
+            <p class="c-line">A volunteer platform built on gamification mechanics and a "Proof of Character" guiding
+              principle.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/misfortune.png" alt="(Mis)Fortune — AI-co-authored interactive fiction"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">(Mis)Fortune</span><span
+                  class="ph-sub">images/misfortune.png</span></span>
+            </span>
+            <p class="c-title">(Mis)Fortune</p>
+            <p class="c-line">A multi-ending interactive fiction co-authored with generative AI — branching narrative
+              that confronts complex social themes.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/juliana.gif"
+                alt="Julian Assange Pong — computer-vision hand-tracking game" onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Julian Assange Pong</span><span
+                  class="ph-sub">images/juliana.gif</span></span>
+            </span>
+            <p class="c-title">Julian Assange Pong</p>
+            <p class="c-line">A browser-based Pong driven by bespoke computer-vision hand-tracking — an early
+              demonstration of in-browser gesture control.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/watering-hole.gif" alt="Watering Hole — computer-vision installation"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Watering Hole</span><span
+                  class="ph-sub">images/watering-hole.gif</span></span>
+            </span>
+            <p class="c-title">Watering Hole</p>
+            <p class="c-line">A computer-vision interactive water feature — the physical world as the interface.</p>
+          </a>
+          <a class="card">
+            <span class="thumb">
+              <img loading="lazy" src="images/gung-ho-zombies.gif" alt="Gung Ho VS Zombies — interactive storybook"
+                onerror="this.style.display='none'">
+              <span class="ph"><span class="ph-main">Gung Ho VS Zombies</span><span
+                  class="ph-sub">images/gung-ho-zombies.gif</span></span>
+            </span>
+            <p class="c-title">Gung Ho VS Zombies</p>
+            <p class="c-line">A published interactive storybook paired with a DIY electronics kit — physical computing
+              for play.</p>
+          </a>
+        </div>
+      </div>
+
+      <div class="section-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="footer-meta">
+        <span>Inez Ang</span>
+        <!-- ▼ OPTIONAL LINKS: replace the href placeholders below, or delete a line if not used ▼ -->
+        <span>| Creative Media &amp; Emerging Technologies</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close image viewer">&times;</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+    /* Hide a video placeholder once its iframe has actually loaded a real video.
+       Until a Gumlet ID is pasted, the iframe src still contains a "{...}" token,
+       so we leave the placeholder visible. */
+    document.querySelectorAll('.video-frame').forEach(function (frame) {
+      var iframe = frame.querySelector('iframe');
+      var ph = frame.querySelector('.video-placeholder');
+      if (!iframe || !ph) return;
+      var src = iframe.getAttribute('src') || '';
+      // If a real ID has been pasted (no leftover "{...}" placeholder token), drop the cover.
+      if (src.indexOf('{') === -1) {
+        iframe.addEventListener('load', function () { ph.style.display = 'none'; });
+      } else {
+        // No real ID yet: keep the iframe from making a doomed request to a bad URL.
+        iframe.removeAttribute('src');
+      }
+    });
+
+    /* Lightbox: click a card thumbnail to view the image full-size.
+       Close via the X button, clicking the backdrop, or pressing Escape. */
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCaption = document.getElementById('lbCaption');
+      var lbClose = document.getElementById('lbClose');
+
+      function open(src, alt) {
+        lbImg.setAttribute('src', src);
+        lbImg.setAttribute('alt', alt || '');
+        lbCaption.textContent = alt || '';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        lbImg.setAttribute('src', '');
+      }
+
+      document.querySelectorAll('.card .thumb img').forEach(function (img) {
+        img.addEventListener('click', function (e) {
+          e.preventDefault();
+          // Only open if the image actually loaded (not hidden by onerror).
+          if (img.style.display === 'none' || !img.currentSrc) return;
+          open(img.getAttribute('src'), img.getAttribute('alt'));
+        });
+      });
+
+      lbClose.addEventListener('click', close);
+      lb.addEventListener('click', function (e) {
+        // Click on the backdrop (not the image) closes.
+        if (e.target === lb) close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) close();
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
