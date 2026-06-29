@@ -545,6 +545,26 @@
     }
 
     /* ---------- creative-technology breadth section ---------- */
+    .ctech-banner {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ctech-banner .ctech-areas {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+
+    .ctech-banner .ctech-breadth {
+      margin: 0 auto;
+      max-width: 70ch;
+      color: var(--ink-faint);
+    }
+
     section.ctech {
       padding: 74px 0 64px;
     }
@@ -867,7 +887,7 @@
       </div>
       <h2 class="work-title">JJ Befuddlez</h2>
       <p class="work-sub">
-        A synthetic virtual influencer — music/voice talent and a talking-character vlogger —
+        A synthetic virtual influencer — singer and a talking-character vlogger —
         built to test whether one consistent AI character holds up across formats. Human in the loop
         at every step; currently being upgraded toward an agentic system, so it's the live edge of
         what I'm building.
@@ -888,6 +908,7 @@
             <li><span>Claude</span><span class="role">scripting partner</span></li>
             <li><span>Suno</span><span class="role">AI music</span></li>
             <li><span>Sora</span><span class="role">lip-synced video</span></li>
+            <li><span>CapCut</span><span class="role">editing, graphics</span></li>
             <li><span>Hermes Agent + Seedance API</span><span class="role">agentic upgrade (WIP)</span></li>
           </ul>
         </div>
@@ -941,7 +962,9 @@
             <li><span>Perplexity MCP</span><span class="role">topic scraping</span></li>
             <li><span>VidIQ MCP</span><span class="role">keyword scoring</span></li>
             <li><span>Claude (custom skills)</span><span class="role">scripting / agent logic</span></li>
-            <li><span>Image / video gen</span><span class="role">prompt-driven</span></li>
+            <li><span>Nano Banana Pro</span><span class="role">image generation</span></li>
+            <li><span>Kling 3.0</span><span class="role">lip-synced video</span></li>
+            <li><span>CapCut</span><span class="role">editing, graphics</span></li>
           </ul>
         </div>
         <div class="flow-col">
@@ -959,7 +982,8 @@
             </div>
             <div class="stage">
               <h4>Post</h4>
-              <p>Assembly on generated assets, with SEO metadata, chapters and descriptions produced via custom Claude
+              <p>Assembly of generated assets in Capcut, with SEO metadata, chapters and descriptions produced
+                via custom Claude
                 skills.</p>
             </div>
           </div>
@@ -1004,8 +1028,10 @@
           <ul class="tools">
             <li><span>Custom Python pipeline</span><span class="role">orchestration</span></li>
             <li><span>Suno API</span><span class="role">AI music</span></li>
-            <li><span>Gemini</span><span class="role">analysis / tagging</span></li>
-            <li><span>DaVinci Resolve</span><span class="role">1-click animation &amp; finish</span></li>
+            <li><span>Gemini Pro / Flash </span><span class="role">analysis / tagging</span></li>
+            <li><span>GPT Image 2</span><span class="role">colourisation</span></li>
+            <li><span>Kling 2.0 · Grok Imagine</span><span class="role">video animation</span></li>
+            <li><span>DaVinci Resolve</span><span class="role">editing · 1-click animation &amp; finish</span></li>
           </ul>
         </div>
         <div class="flow-col">
@@ -1046,11 +1072,24 @@
     <!-- ============ SECTION SEPARATOR — THROUGH-LINE ============ -->
     <div class="section-separator">
       <p>
-        “The genuinely future-ready skill for any creative isn't producing AI output. It's learning to
+        “The genuinely future-ready skill for any creative isn't producing AI output. It's developing <em>creative
+          judgement</em> and skills to
         <em>design, orchestrate and direct</em> your own AI-assisted creative frameworks. That's the
         through-line I most want to teach, and it holds across every medium and surface the work lives on.”
       </p>
     </div>
+
+    <!-- ============ DISCIPLINE BANNER ============ -->
+    <section class="ctech-banner">
+      <p class="ctech-areas">
+        Creative Technology &nbsp;·&nbsp; Emerging Technologies &amp; Innovation &nbsp;·&nbsp; Interaction &amp; Product
+        Design
+      </p>
+      <p class="ctech-breadth">
+        Purposeful experiences across mobile apps, web platforms, immersive installations, digital-physical games and
+        hybrid TV.
+      </p>
+    </section>
 
     <!-- ============ CREATIVE TECHNOLOGY — BREADTH ============ -->
     <section class="ctech" id="creative-technology">
@@ -1062,14 +1101,6 @@
         AI video is the one surface of a wider body of work. <strong>Creative Director turned
           Creative Technologist</strong> — I build media that lives wherever the audience is: in a
         headset, on the street, on a gallery wall, inside a browser game.
-      </p>
-      <p class="ctech-areas">
-        Creative Technology &nbsp;·&nbsp; Emerging Technologies &amp; Innovation &nbsp;·&nbsp; Interaction &amp; Product
-        Design
-      </p>
-      <p class="ctech-breadth">
-        Purposeful experiences across mobile apps, web platforms, immersive installations, digital-physical games and
-        hybrid TV.
       </p>
 
       <!-- ▼ Drop image files into portfolio/images/ using the filenames in each src below.
@@ -1089,7 +1120,7 @@
               <span class="ph"><span class="ph-main">Sally</span><span class="ph-sub">images/sally.jpg</span></span>
             </span>
             <p class="c-title">Sally</p>
-            <p class="c-line">An always-on AI service avatar — an emotive digital human built for real-time interaction.
+            <p class="c-line">An always-on AI service avatar built for real-time interaction, and different use cases.
             </p>
           </a>
           <a class="card">
@@ -1098,9 +1129,9 @@
                 onerror="this.style.display='none'">
               <span class="ph"><span class="ph-main">Shawn</span><span class="ph-sub">images/shawn.jpg</span></span>
             </span>
-            <p class="c-title">Shawn — A Personal VR Journey</p>
-            <p class="c-line">VR prototype: AI-driven character with real-time lip sync, waypoint-triggered narrative
-              and adaptive music.</p>
+            <p class="c-title">Shawn: A Personal VR Journey</p>
+            <p class="c-line">AI-driven conversational character with real-time lip sync, waypoint-triggered story
+              points and adaptive music.</p>
           </a>
         </div>
       </div>
